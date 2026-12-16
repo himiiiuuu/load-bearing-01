@@ -16,8 +16,10 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: UTF-8 text of 1-200 characters, not only whitespace.
     assert 1 <= len(LINE) <= 200
     assert LINE.strip() and "\n" not in LINE
+    assert LINE.isascii()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE)
